@@ -1,8 +1,19 @@
-// Live GitHub data — edit DESCRIPTIONS / HOMEPAGES here, or add real
-// descriptions + a homepage URL to each repo on GitHub and they'll be used.
-const USER = "abdelmaksoud-ph";
+// Live GitHub data from both accounts of Mostafa S. Abd El-Maksoud:
+//  - mabdelmaksoud53 (main: computational chemistry / structural bioinformatics)
+//  - abdelmaksoud-ph (Egyptian medicine data projects)
+// Edit DESCRIPTIONS / HOMEPAGES here, or set them on each repo on GitHub.
+const USERS = ["mabdelmaksoud53", "abdelmaksoud-ph"];
 
 const DESCRIPTIONS = {
+  // mabdelmaksoud53
+  RxEgypt: "Automatically updated Egyptian medicines database — Arabic & English drug names, company details, official prices.",
+  Colab_NAMD_Suite: "Welcome to Colab_NAMD_suite, your gateway to running MD simulations!",
+  Gnina_Vs: "Structure-based virtual screening pipeline for MAO-B inhibitors using GNINA — docking, scoring, and result analysis.",
+  "R-Basics-Workshop": "Introductory R workshop for beginners: basic syntax, data structures, and descriptive statistics with hands-on exercises.",
+  ZincDock: "Molecular docking of zinc metalloproteinases using AutoDock — preparation, docking workflows, and analysis scripts.",
+  "AutoDock-Notebooks": "Cloud-based molecular docking for everyone.",
+  "3D-structure-analysis": "3D structure analysis and visualization of macromolecules using Biopython.",
+  // abdelmaksoud-ph
   EgyptMeds: "An organized database of medicines marketed in Egypt, including product information, prices, and active ingredients.",
   PharmaTrace: "Medicine traceability tool — helping trace pharmaceutical products through their data.",
   EDA_Fayoum: "Exploratory data analysis project focused on Fayoum.",
@@ -10,47 +21,51 @@ const DESCRIPTIONS = {
   Retraction_tides: "Jupyter notebook research project — explorations around retraction tides (🌊).",
   medicine: "Medicine-related TypeScript project."
 };
-const HOMEPAGES = {
-  PharmaTrace: "https://abdelmaksoud-ph.github.io/PharmaTrace/"
-};
+const HOMEPAGES = { PharmaTrace: "https://abdelmaksoud-ph.github.io/PharmaTrace/" };
 
 // Fallback snapshot (Dec 2026) so the site still works offline / if the API is rate-limited.
 const FALLBACK = [
-  {name:"EgyptMeds", language:"Python", stars:1, homepage:"", updated:"2026-12-25", html_url:`https://github.com/${USER}/EgyptMeds`},
-  {name:"PharmaTrace", language:"HTML", stars:0, homepage:HOMEPAGES.PharmaTrace, updated:"2026-12-23", html_url:`https://github.com/${USER}/PharmaTrace`},
-  {name:"Retraction_tides", language:"Jupyter Notebook", stars:0, homepage:"", updated:"2026-12-19", html_url:`https://github.com/${USER}/Retraction_tides`},
-  {name:"Ghalk_Edary", language:"HTML", stars:0, homepage:"", updated:"2026-12-19", html_url:`https://github.com/${USER}/Ghalk_Edary`},
-  {name:"EDA_Fayoum", language:"HTML", stars:0, homepage:"", updated:"2026-12-20", html_url:`https://github.com/${USER}/EDA_Fayoum`},
-  {name:"medicine", language:"TypeScript", stars:0, homepage:"", updated:"2026-10-10", html_url:`https://github.com/${USER}/medicine`}
+  {name:"Colab_NAMD_Suite", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:18, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/Colab_NAMD_Suite"},
+  {name:"AutoDock-Notebooks", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:12, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/AutoDock-Notebooks"},
+  {name:"ZincDock", owner:"mabdelmaksoud53", language:"Python", stars:3, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/ZincDock"},
+  {name:"RxEgypt", owner:"mabdelmaksoud53", language:"", stars:0, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/RxEgypt"},
+  {name:"Gnina_Vs", owner:"mabdelmaksoud53", language:"", stars:0, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/Gnina_Vs"},
+  {name:"3D-structure-analysis", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:2, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/3D-structure-analysis"},
+  {name:"R-Basics-Workshop", owner:"mabdelmaksoud53", language:"R", stars:1, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/R-Basics-Workshop"},
+  {name:"EgyptMeds", owner:"abdelmaksoud-ph", language:"Python", stars:1, homepage:"", updated:"2026-12-25", html_url:"https://github.com/abdelmaksoud-ph/EgyptMeds"},
+  {name:"PharmaTrace", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:HOMEPAGES.PharmaTrace, updated:"2026-12-23", html_url:"https://github.com/abdelmaksoud-ph/PharmaTrace"},
+  {name:"Retraction_tides", owner:"abdelmaksoud-ph", language:"Jupyter Notebook", stars:0, homepage:"", updated:"2026-12-19", html_url:"https://github.com/abdelmaksoud-ph/Retraction_tides"},
+  {name:"Ghalk_Edary", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:"", updated:"2026-12-19", html_url:"https://github.com/abdelmaksoud-ph/Ghalk_Edary"},
+  {name:"EDA_Fayoum", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:"", updated:"2026-12-20", html_url:"https://github.com/abdelmaksoud-ph/EDA_Fayoum"},
+  {name:"medicine", owner:"abdelmaksoud-ph", language:"TypeScript", stars:0, homepage:"", updated:"2026-10-10", html_url:"https://github.com/abdelmaksoud-ph/medicine"}
 ];
 
-const LANG_COLORS = {Python:"#3572A5",TypeScript:"#3178c6",HTML:"#e34c26","Jupyter Notebook":"#DA5B0B",JavaScript:"#f1e05a",CSS:"#563d7c"};
+const LANG_COLORS = {Python:"#3572A5",TypeScript:"#3178c6",HTML:"#e34c26","Jupyter Notebook":"#DA5B0B",JavaScript:"#f1e05a",CSS:"#563d7c",R:"#198CEC"};
 let projects = [], activeLang = "All";
 
 async function load() {
   try {
-    const [uRes, rRes] = await Promise.all([
-      fetch(`https://api.github.com/users/${USER}`),
-      fetch(`https://api.github.com/users/${USER}/repos?sort=updated&per_page=100`)
-    ]);
-    if (!uRes.ok || !rRes.ok) throw new Error("GitHub API unavailable");
-    const user = await uRes.json(), repos = await rRes.json();
-    document.getElementById("stat-repos").textContent = user.public_repos ?? repos.length;
-    document.getElementById("stat-followers").textContent = user.followers ?? 0;
-    document.getElementById("stat-since").textContent = (user.created_at || "").slice(0,4) || "—";
-    document.getElementById("stat-stars").textContent = repos.reduce((s,r)=>s+(r.stargazers_count||0),0);
-    document.getElementById("live-note").textContent = "✓ Live from the GitHub API — new repos appear here automatically.";
-    projects = repos.map(r=>({
-      name:r.name, language:r.language, stars:r.stargazers_count||0,
+    const results = await Promise.all(USERS.map(async u => {
+      const res = await fetch(`https://api.github.com/users/${u}/repos?sort=updated&per_page=100`);
+      if (!res.ok) throw new Error(u);
+      return res.json();
+    }));
+    projects = results.flat().map(r=>({
+      name:r.name, owner:r.owner.login, language:r.language, stars:r.stargazers_count||0,
       desc:r.description||DESCRIPTIONS[r.name]||"",
       homepage:r.homepage||HOMEPAGES[r.name]||"",
       updated:(r.pushed_at||r.updated_at||"").slice(0,10), html_url:r.html_url
-    }));
+    })).sort((a,b)=>b.stars-a.stars || (b.updated||"").localeCompare(a.updated||""));
+    document.getElementById("stat-repos").textContent = projects.length;
+    document.getElementById("stat-stars").textContent = projects.reduce((s,p)=>s+p.stars,0);
+    document.getElementById("live-note").textContent = "✓ Live from the GitHub API (both accounts) — new repos appear here automatically.";
   } catch(e) {
     projects = FALLBACK.map(r=>({...r, desc:DESCRIPTIONS[r.name]||""}));
+    document.getElementById("stat-repos").textContent = projects.length;
+    document.getElementById("stat-stars").textContent = projects.reduce((s,p)=>s+p.stars,0);
     document.getElementById("live-note").textContent = "Showing cached project list (live GitHub API unreachable right now).";
   }
-  document.getElementById("status-text").textContent = "@abdelmaksoud-ph on GitHub";
+  document.getElementById("status-text").textContent = "@mabdelmaksoud53 · @abdelmaksoud-ph on GitHub";
   renderFilters(); render();
 }
 
@@ -65,7 +80,7 @@ function render(){
   const q = document.getElementById("search").value.toLowerCase().trim();
   const list = projects.filter(p =>
     (activeLang==="All" || p.language===activeLang) &&
-    (!q || (p.name+" "+(p.desc||"")+" "+(p.language||"")).toLowerCase().includes(q)));
+    (!q || (p.name+" "+(p.desc||"")+" "+(p.language||"")+" "+p.owner).toLowerCase().includes(q)));
   document.getElementById("empty").hidden = list.length>0;
   document.getElementById("project-grid").innerHTML = list.map(p=>`
     <article class="card project">
@@ -73,7 +88,7 @@ function render(){
       <p>${escapeHtml(p.desc) || "No description yet — click through to the repository to see the code."}</p>
       <div class="meta">
         ${p.language?`<span><span class="langdot" style="background:${LANG_COLORS[p.language]||'#888'}"></span>${p.language}</span>`:""}
-        <span>★ ${p.stars}</span><span>Updated ${p.updated||"—"}</span>
+        <span>★ ${p.stars}</span><span>@${p.owner}</span><span>Updated ${p.updated||"—"}</span>
       </div>
       <div class="links">
         <a href="${p.html_url}" target="_blank" rel="noopener">Code ↗</a>

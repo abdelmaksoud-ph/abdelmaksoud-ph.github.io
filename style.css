@@ -55,3 +55,8 @@ main{max-width:1080px;margin:auto;padding:0 1.2rem}
 .tags span{background:#082733;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.88rem}
 .cta-card{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:2.5rem}
 footer{text-align:center;color:var(--muted);padding:1.5rem;border-top:1px solid var(--line);font-size:.9rem}
+.socials{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.socials a{color:var(--accent2);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.35rem .9rem;font-size:.88rem;background:var(--card)}
+.socials a:hover{border-color:var(--accent);color:var(--accent)}
+.publications h3{font-size:1rem;line-height:1.45}
+.publications h3 a{color:var(--text);text-decoration:none}.publications h3 a:hover{color:var(--accent)}
