@@ -1,12 +1,7 @@
-// Live GitHub data from both accounts of Mostafa S. Abd El-Maksoud:
-//  - mabdelmaksoud53 (main: computational chemistry / structural bioinformatics)
-//  - abdelmaksoud-ph (Egyptian medicine data projects)
-// Edit DESCRIPTIONS / HOMEPAGES here, or set them on each repo on GitHub.
 const USERS = ["mabdelmaksoud53", "abdelmaksoud-ph"];
 
 const DESCRIPTIONS = {
   // mabdelmaksoud53
-  RxEgypt: "Automatically updated Egyptian medicines database — Arabic & English drug names, company details, official prices.",
   Colab_NAMD_Suite: "Welcome to Colab_NAMD_suite, your gateway to running MD simulations!",
   Gnina_Vs: "Structure-based virtual screening pipeline for MAO-B inhibitors using GNINA — docking, scoring, and result analysis.",
   "R-Basics-Workshop": "Introductory R workshop for beginners: basic syntax, data structures, and descriptive statistics with hands-on exercises.",
@@ -15,14 +10,8 @@ const DESCRIPTIONS = {
   "3D-structure-analysis": "3D structure analysis and visualization of macromolecules using Biopython.",
   // abdelmaksoud-ph
   EgyptMeds: "An organized database of medicines marketed in Egypt, including product information, prices, and active ingredients.",
-  PharmaTrace: "Medicine traceability tool — helping trace pharmaceutical products through their data.",
-  EDA_Fayoum: "Exploratory data analysis project focused on Fayoum.",
-  Ghalk_Edary: "Administrative-closure (الغلق الإداري) related project.",
-  Retraction_tides: "Jupyter notebook research project — explorations around retraction tides (🌊).",
   medicine: "Medicine-related TypeScript project."
 };
-const HOMEPAGES = { PharmaTrace: "https://abdelmaksoud-ph.github.io/PharmaTrace/" };
-
 // Fallback snapshot (Dec 2026) so the site still works offline / if the API is rate-limited.
 const FALLBACK = [
   {name:"Colab_NAMD_Suite", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:18, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/Colab_NAMD_Suite"},
@@ -33,14 +22,10 @@ const FALLBACK = [
   {name:"3D-structure-analysis", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:2, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/3D-structure-analysis"},
   {name:"R-Basics-Workshop", owner:"mabdelmaksoud53", language:"R", stars:1, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/R-Basics-Workshop"},
   {name:"EgyptMeds", owner:"abdelmaksoud-ph", language:"Python", stars:1, homepage:"", updated:"2026-12-25", html_url:"https://github.com/abdelmaksoud-ph/EgyptMeds"},
-  {name:"PharmaTrace", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:HOMEPAGES.PharmaTrace, updated:"2026-12-23", html_url:"https://github.com/abdelmaksoud-ph/PharmaTrace"},
-  {name:"Retraction_tides", owner:"abdelmaksoud-ph", language:"Jupyter Notebook", stars:0, homepage:"", updated:"2026-12-19", html_url:"https://github.com/abdelmaksoud-ph/Retraction_tides"},
-  {name:"Ghalk_Edary", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:"", updated:"2026-12-19", html_url:"https://github.com/abdelmaksoud-ph/Ghalk_Edary"},
-  {name:"EDA_Fayoum", owner:"abdelmaksoud-ph", language:"HTML", stars:0, homepage:"", updated:"2026-12-20", html_url:"https://github.com/abdelmaksoud-ph/EDA_Fayoum"},
   {name:"medicine", owner:"abdelmaksoud-ph", language:"TypeScript", stars:0, homepage:"", updated:"2026-10-10", html_url:"https://github.com/abdelmaksoud-ph/medicine"}
 ];
 
-const LANG_COLORS = {Python:"#3572A5",TypeScript:"#3178c6",HTML:"#e34c26","Jupyter Notebook":"#DA5B0B",JavaScript:"#f1e05a",CSS:"#563d7c",R:"#198CEC"};
+const LANG_COLORS = {Python:"#3572A5","Jupyter Notebook":"#DA5B0B",JavaScript:"#f1e05a",CSS:"#563d7c",R:"#198CEC"};
 let projects = [], activeLang = "All";
 
 async function load() {
