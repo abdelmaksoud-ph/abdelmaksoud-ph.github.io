@@ -12,11 +12,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="nav">
+<header class="nav" id="navbar">
   <a class="brand" href="#top"><img src="https://github.com/mabdelmaksoud53.png?size=64" alt="avatar"> <span>Mostafa Abd El-Maksoud</span></a>
-  <nav>
-    <a href="#about">About</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a>
-    <a class="btn small" href="https://github.com/mabdelmaksoud53" target="_blank" rel="noopener">GitHub ↗</a>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+  <nav id="navLinks">
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#publications" onclick="closeMenu()">Publications</a>
+    <a href="#projects" onclick="closeMenu()">Projects</a>
+    <a href="#skills" onclick="closeMenu()">Skills</a>
+    <a class="btn small" href="https://github.com/mabdelmaksoud53" target="_blank" rel="noopener" onclick="closeMenu()">GitHub ↗</a>
   </nav>
 </header>
 
@@ -68,7 +74,7 @@
     </div>
   </section>
 
-  <!-- Publications -->
+  <!-- Publications (only 3 selected) -->
   <section id="publications" class="section reveal">
     <div class="section-head">
       <h2>Selected Publications</h2>
@@ -79,9 +85,6 @@
       <article class="card"><h3><a href="https://doi.org/10.1007/s00210-024-03102-x" target="_blank" rel="noopener">The promising antioxidant effects of lignans: Nrf2 activation comes into view</a></h3><p class="muted">Naunyn-Schmiedeberg's Arch. Pharmacol., 2024 · 75 citations</p></article>
       <article class="card"><h3><a href="https://doi.org/10.1002/ptr.7874" target="_blank" rel="noopener">The molecular mechanisms underlying anti-inflammatory effects of galangin in different diseases</a></h3><p class="muted">Phytotherapy Research, 2023 · 50 citations</p></article>
       <article class="card"><h3>Copper(II) complexes from halogen-substituted Schiff base ligands: antibacterial activity &amp; molecular docking</h3><p class="muted">ACS Omega, 2025 · 25 citations</p></article>
-      <article class="card"><h3><a href="https://doi.org/10.1002/cbdv.202500940" target="_blank" rel="noopener">Transition metal complexes of a Schiff base ligand: synthesis, DFT &amp; molecular docking</a></h3><p class="muted">Chemistry &amp; Biodiversity, 2025 · 24 citations</p></article>
-      <article class="card"><h3><a href="https://doi.org/10.1007/s11033-023-08857-9" target="_blank" rel="noopener">Targeting necroptosis in fibrosis</a></h3><p class="muted">Molecular Biology Reports, 2023 · 11 citations</p></article>
-      <article class="card"><h3><a href="https://doi.org/10.1016/j.molstruc.2023.134998" target="_blank" rel="noopener">Interaction of a novel inorganic nickel complex with tyrosinase: docking &amp; ADMET properties</a></h3><p class="muted">Journal of Molecular Structure, 2023 · 11 citations</p></article>
     </div>
   </section>
 
@@ -131,6 +134,26 @@
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('hamburger').classList.toggle('active');
+  }
+  function closeMenu() {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('hamburger').classList.remove('active');
+  }
 </script>
 <script src="script.js"></script>
 </body>
