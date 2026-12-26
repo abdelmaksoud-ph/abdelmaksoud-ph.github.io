@@ -12,7 +12,7 @@ const DESCRIPTIONS = {
   EgyptMeds: "An organized database of medicines marketed in Egypt, including product information, prices, and active ingredients.",
   medicine: "Medicine-related TypeScript project."
 };
-// Fallback snapshot (Dec 2026) so the site still works offline / if the API is rate-limited.
+const HOMEPAGES = { PharmaTrace: "https://abdelmaksoud-ph.github.io/PharmaTrace/" };
 const FALLBACK = [
   {name:"Colab_NAMD_Suite", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:18, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/Colab_NAMD_Suite"},
   {name:"AutoDock-Notebooks", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:12, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/AutoDock-Notebooks"},
