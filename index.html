@@ -144,17 +144,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
 const USERS = ["mabdelmaksoud53", "abdelmaksoud-ph"];
 
-const DESCRIPTIONS = {
+const EXCLUDED = new Set(["R-Basics-Workshop","yt-downloader","PharmaTrace","quran","abdelmaksoud-ph.github.io","abdelmaksoud-ph","EDA_Fayoum","Retraction_tides","Ghalk_Edary"]); const DESCRIPTIONS = {
   Colab_NAMD_Suite: "Welcome to Colab_NAMD_suite, your gateway to running MD simulations!",
   Gnina_Vs: "Structure-based virtual screening pipeline for MAO-B inhibitors using GNINA — docking, scoring, and result analysis.",
-  "R-Basics-Workshop": "Introductory R workshop for beginners: basic syntax, data structures, and descriptive statistics with hands-on exercises.",
+  
   ZincDock: "Molecular docking of zinc metalloproteinases using AutoDock — preparation, docking workflows, and analysis scripts.",
   "AutoDock-Notebooks": "Cloud-based molecular docking for everyone.",
   "3D-structure-analysis": "3D structure analysis and visualization of macromolecules using Biopython.",
   EgyptMeds: "An organized database of medicines marketed in Egypt, including product information, prices, and active ingredients.",
    RxEgypt:"Comprehensive Egyptian pharmaceutical database with EDA-registered medicines, prices, manufacturers, and dosage forms.",     "Shahat-Quran-API":"REST API for Quran recitations of Sheikh Al-Shahat Muhammad Anwar.",   
 };
-const HOMEPAGES = { PharmaTrace: "https://abdelmaksoud-ph.github.io/PharmaTrace/" };
+const HOMEPAGES = {};
 const FALLBACK = [
   {name:"Colab_NAMD_Suite", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:18, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/Colab_NAMD_Suite"},
   {name:"AutoDock-Notebooks", owner:"mabdelmaksoud53", language:"Jupyter Notebook", stars:12, homepage:"", updated:"2026-12-01", html_url:"https://github.com/mabdelmaksoud53/AutoDock-Notebooks"},
@@ -177,7 +177,7 @@ async function load() {
       if (!res.ok) throw new Error(u);
       return res.json();
     }));
-    projects = results.flat().map(r=>({
+    projects = results.flat().filter(r => !r.fork && !EXCLUDED.has(r.name)).map(r=>({
       name:r.name, owner:r.owner.login, language:r.language, stars:r.stargazers_count||0,
       desc:r.description||DESCRIPTIONS[r.name]||"",
       homepage:r.homepage||HOMEPAGES[r.name]||"",
@@ -186,7 +186,7 @@ async function load() {
     const starEl = document.getElementById("stat-stars");
     if(starEl) starEl.textContent = projects.reduce((s,p)=>s+p.stars,0);
   } catch(e) {
-    projects = FALLBACK.map(r=>({...r, desc:DESCRIPTIONS[r.name]||""}));
+    projects = FALLBACK.filter(p => !EXCLUDED.has(p.name)).map(r=>({...r, desc:DESCRIPTIONS[r.name]||""}));
     const starEl = document.getElementById("stat-stars");
     if(starEl) starEl.textContent = projects.reduce((s,p)=>s+p.stars,0);
   }
@@ -204,7 +204,7 @@ function setLang(l){ activeLang=l; renderFilters(); render(); }
 function render(){
   const searchEl = document.getElementById("search");
   const q = searchEl ? searchEl.value.toLowerCase().trim() : "";
-  const list = projects.filter(p =>
+  const list = [...projects].sort((a,b)=>b.stars-a.stars).filter(p =>
     (activeLang==="All" || p.language===activeLang) &&
     (!q || (p.name+" "+(p.desc||"")+" "+(p.language||"")+" "+p.owner).toLowerCase().includes(q)));
   const gridEl = document.getElementById("project-grid");
