@@ -137,3 +137,19 @@ a:hover{color:var(--accent2)}
 .social-icons img,.footer-social img{width:19px;height:19px;display:block;flex:none}
 .footer-social img{width:16px;height:16px}
 .card{align-self:start;height:auto}#projects .grid{align-items:start}
+/* Card alignment: equal-height rows, buttons level, tight padding kept */
+.grid{align-items:stretch}
+.card{align-self:stretch;height:auto;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.card.project .links{margin-top:auto;padding-top:1rem}
+#about .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+#about .card.wide{grid-column:auto}
+.cta-card{max-width:760px;margin:0 auto;padding:2rem 1.5rem;text-align:center}
+.cta-card h2,.cta-card p{text-align:center}
+@media(max-width:768px){
+  .grid{grid-template-columns:1fr}
+  #about .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:auto}
+  .cta-card{max-width:100%;padding:1.5rem 1.1rem}
+  .stats{gap:0.7rem}
+  .stats div{padding:0.7rem 0.9rem}
+}
