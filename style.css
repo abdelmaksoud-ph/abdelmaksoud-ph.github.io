@@ -136,3 +136,4 @@ a:hover{color:var(--accent2)}
 .card.project p{margin-top:0.6rem;line-height:1.55}
 .social-icons img,.footer-social img{width:19px;height:19px;display:block;flex:none}
 .footer-social img{width:16px;height:16px}
+.card{align-self:start;height:auto}#projects .grid{align-items:start}
