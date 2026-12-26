@@ -84,7 +84,6 @@
       <input id="search" type="search" placeholder="Search projects… (e.g. docking, python, medicine)" aria-label="Search projects">
     </div>
     <div id="filters" class="filters"></div>
-    <p id="live-note" class="muted small"></p>
     <div id="project-grid" class="grid projects"></div>
     <p id="empty" class="muted" hidden>No projects match your search.</p>
   </section>
@@ -185,17 +184,11 @@ async function load() {
       updated:(r.pushed_at||r.updated_at||"").slice(0,10), html_url:r.html_url
     })).sort((a,b)=>b.stars-a.stars || (b.updated||"").localeCompare(a.updated||""));
     const starEl = document.getElementById("stat-stars");
-    const repoEl = document.getElementById("stat-repos");
     if(starEl) starEl.textContent = projects.reduce((s,p)=>s+p.stars,0);
-    if(repoEl) repoEl.textContent = projects.length;
-    document.getElementById("live-note").textContent = "✓ Live from the GitHub API (both accounts) — new repos appear here automatically.";
   } catch(e) {
     projects = FALLBACK.map(r=>({...r, desc:DESCRIPTIONS[r.name]||""}));
     const starEl = document.getElementById("stat-stars");
-    const repoEl = document.getElementById("stat-repos");
     if(starEl) starEl.textContent = projects.reduce((s,p)=>s+p.stars,0);
-    if(repoEl) repoEl.textContent = projects.length;
-    document.getElementById("live-note").textContent = "Showing cached project list (live GitHub API unreachable right now).";
   }
   renderFilters(); render();
 }
